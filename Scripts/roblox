@@ -1,0 +1,3 @@
+#!/bin/sh
+# Start Roblox (Sober) in the background so the terminal stays free
+nohup flatpak run org.vinegarhq.Sober "$@" >/dev/null 2>&1 &

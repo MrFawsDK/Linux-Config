@@ -7,6 +7,7 @@ Dracula-themed GTK4 / libadwaita apps for Arch Linux + Hyprland:
 | `network` | MrFaws Network Manager | [below](#mrfaws-network-manager) |
 | `sound` | MrFaws Sound Manager | [below](#mrfaws-sound-manager) |
 | `screen` | MrFaws Display Manager | [below](#mrfaws-display-manager) |
+| `roblox` | Starts Roblox via Sober (flatpak `org.vinegarhq.Sober`) in the background | - |
 
 Install all of them with `~/Config/Scripts/install.sh`.
 

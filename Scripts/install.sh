@@ -6,7 +6,7 @@
 #
 #   * enables the bluetooth service for the Bluetooth page in `sound`
 #   * checks the required packages and offers the pacman command if missing
-#   * links the commands `network`, `sound` and `screen` into ~/.local/bin (already in PATH)
+#   * links the commands `network`, `sound`, `screen` and `roblox` into ~/.local/bin (already in PATH)
 #   * installs the app launchers (rofi / app menu) with the correct path
 #
 # Nothing is copied: the command and launcher point at this repo, so edits
@@ -24,6 +24,11 @@ APPS=(
     "network:wifi-gui.py:mrfaws-wifi.desktop"
     "sound:sound-gui.py:mrfaws-sound.desktop"
     "screen:display-gui.py:mrfaws-display.desktop"
+)
+
+# Plain shell commands without a launcher (command : script)
+COMMANDS=(
+    "roblox:roblox"
 )
 
 # --- Dependencies -------------------------------------------------------------
@@ -57,6 +62,13 @@ for app in "${APPS[@]}"; do
     echo "Launcher: $APP_DIR/$desktop"
 done
 
+for cmd in "${COMMANDS[@]}"; do
+    IFS=: read -r command entry <<< "$cmd"
+    chmod +x "$SCRIPT_DIR/$entry"
+    ln -sfn "$SCRIPT_DIR/$entry" "$BIN_DIR/$command"
+    echo "Command:  $BIN_DIR/$command -> $SCRIPT_DIR/$entry"
+done
+
 # Remove the link from before `network` was renamed (only if it is ours).
 OLD_LINK="$BIN_DIR/mrfaws-network"
 if [[ -L "$OLD_LINK" && "$(readlink -f "$OLD_LINK")" == "$SCRIPT_DIR/wifi-gui.py" ]]; then
@@ -70,6 +82,6 @@ fi
 command -v update-desktop-database &>/dev/null && update-desktop-database "$APP_DIR" || true
 
 case ":$PATH:" in
-    *":$BIN_DIR:"*) echo "Done. Start them with:  network  /  sound  /  screen" ;;
+    *":$BIN_DIR:"*) echo "Done. Start them with:  network  /  sound  /  screen  /  roblox" ;;
     *) echo "Done. Note: $BIN_DIR is not in PATH; add it to ~/.bashrc to use the commands." ;;
 esac

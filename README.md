@@ -30,7 +30,8 @@ Config/
 │   ├── wifi-gui.py              MrFaws Network Manager (GTK4 NetworkManager GUI)
 │   ├── sound-gui.py             MrFaws Sound Manager (GTK4 PipeWire volume control)
 │   ├── display-gui.py           MrFaws Display Manager (monitors + brightness for Hyprland)
-│   ├── install.sh               Installs the `network` / `sound` / `screen` commands and launchers
+│   ├── roblox                   `roblox` command: starts Roblox (Sober) in the background
+│   ├── install.sh               Installs the `network` / `sound` / `screen` / `roblox` commands and launchers
 │   ├── mrfaws-*.desktop         App launchers
 │   ├── network_manager/         Network Manager source package
 │   ├── sound_manager/           Sound Manager source package
