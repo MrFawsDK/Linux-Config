@@ -1,0 +1,3 @@
+#!/bin/sh
+# Shut the computer down completely, immediately (no 1-minute delay)
+exec systemctl poweroff "$@"

@@ -6,7 +6,7 @@
 #
 #   * enables the bluetooth service for the Bluetooth page in `sound`
 #   * checks the required packages and offers the pacman command if missing
-#   * links the commands `network`, `sound`, `screen` and `roblox` into ~/.local/bin (already in PATH)
+#   * links the commands `network`, `sound`, `screen`, `roblox` and `shutdown` into ~/.local/bin (already in PATH)
 #   * installs the app launchers (rofi / app menu) with the correct path
 #
 # Nothing is copied: the command and launcher point at this repo, so edits
@@ -29,6 +29,7 @@ APPS=(
 # Plain shell commands without a launcher (command : script)
 COMMANDS=(
     "roblox:roblox"
+    "shutdown:shutdown"
 )
 
 # --- Dependencies -------------------------------------------------------------
@@ -82,6 +83,6 @@ fi
 command -v update-desktop-database &>/dev/null && update-desktop-database "$APP_DIR" || true
 
 case ":$PATH:" in
-    *":$BIN_DIR:"*) echo "Done. Start them with:  network  /  sound  /  screen  /  roblox" ;;
+    *":$BIN_DIR:"*) echo "Done. Start them with:  network  /  sound  /  screen  /  roblox  /  shutdown" ;;
     *) echo "Done. Note: $BIN_DIR is not in PATH; add it to ~/.bashrc to use the commands." ;;
 esac

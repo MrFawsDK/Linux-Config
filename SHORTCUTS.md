@@ -8,8 +8,7 @@ Programs: terminal = `kitty`, file manager = `dolphin`, menu = `rofi -show run`.
 |---|---|---|
 | SUPER + Q | Open terminal | `kitty` |
 | SUPER + C | Close window | `hl.dsp.window.close()` |
-| SUPER + M | **Shut down the computer immediately** | `systemctl poweroff` |
-| SUPER + SHIFT + M | Exit Hyprland only | `hyprshutdown` (fallback: `hyprctl dispatch 'hl.dsp.exit()'`) |
+| SUPER + M | Log out (exit Hyprland) | `hyprshutdown` (fallback: `hyprctl dispatch 'hl.dsp.exit()'`) |
 | SUPER + E | File manager | `dolphin` |
 | SUPER + V | Toggle floating | `hl.dsp.window.float({ action = "toggle" })` |
 | SUPER + R | App launcher | `rofi -show run` |
@@ -46,6 +45,7 @@ Programs: terminal = `kitty`, file manager = `dolphin`, menu = `rofi -show run`.
 | `sound` | MrFaws Sound Manager (PipeWire volume) |
 | `screen` | MrFaws Display Manager (monitors + brightness) |
 | `roblox` | Start Roblox (Sober) in the background |
+| `shutdown` | Shut the computer down completely, immediately (`systemctl poweroff`) |
 | `ls`, `grep` | Aliases with `--color=auto` |
 
 Kitty and micro have no custom keybindings.
