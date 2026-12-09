@@ -29,6 +29,17 @@ hl.monitor({
     scale    = "auto",
 })
 
+-- MrFaws Display Manager (`screen`): the layout you confirm in the app is
+-- saved as hl.monitor rules in monitors.lua and loaded here, after the
+-- catch-all rule above, so it wins for the monitors it knows. pcall: a
+-- missing or broken file must never stop the rest of this config (keybinds!).
+do
+    local ok, err = pcall(dofile, os.getenv("HOME") .. "/.config/hypr/monitors.lua")
+    if not ok and not tostring(err):find("No such file") then
+        hl.notification.create({ text = "monitors.lua: " .. tostring(err), timeout = 10000, color = "rgb(ff5555)" })
+    end
+end
+
 
 ---------------------
 ---- MY PROGRAMS ----
@@ -101,10 +112,10 @@ hl.config({
         gaps_out = 20,
 
         border_size = 2,
-        -- Dracula Window Borders
+        -- MrFaws Window Borders
 	col = {
-    	active_border = "rgba(bd93f9ff)",
-   	 inactive_border = "rgba(44475aff)",
+    	active_border = "rgba(148AFFff)",
+   	 inactive_border = "rgba(2A3444ff)",
 	},
 
         -- Set to true to enable resizing windows by clicking and dragging on borders and gaps
@@ -222,6 +233,13 @@ hl.config({
     },
 })
 
+-- XWayland apps render at native resolution instead of being upscaled (blurry).
+-- X11 apps must scale themselves; Maple does via ~/.local/bin/maple2026-hidpi
+hl.config({
+    xwayland = {
+        force_zero_scaling = true,
+    },
+})
 
 ---------------
 ---- INPUT ----
@@ -307,8 +325,12 @@ hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("wpctl set-volume -l 1 @DEFAULT_
 hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"),      { locked = true, repeating = true })
 hl.bind("XF86AudioMute",        hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"),     { locked = true, repeating = true })
 hl.bind("XF86AudioMicMute",     hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"),   { locked = true, repeating = true })
-hl.bind("XF86MonBrightnessUp",  hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%+"),                  { locked = true, repeating = true })
-hl.bind("XF86MonBrightnessDown",hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%-"),                  { locked = true, repeating = true })
+-- Brightness via MrFaws Display Manager (logind D-Bus, no root). brightnessctl is
+-- not installed, so the old binds did nothing:
+-- hl.bind("XF86MonBrightnessUp",  hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%+"),                  { locked = true, repeating = true })
+-- hl.bind("XF86MonBrightnessDown",hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%-"),                  { locked = true, repeating = true })
+hl.bind("XF86MonBrightnessUp",  hl.dsp.exec_cmd("/home/faws/.local/bin/screen brightness +5 --notify"), { locked = true, repeating = true })
+hl.bind("XF86MonBrightnessDown",hl.dsp.exec_cmd("/home/faws/.local/bin/screen brightness -5 --notify"), { locked = true, repeating = true })
 
 -- Requires playerctl
 hl.bind("XF86AudioNext",  hl.dsp.exec_cmd("playerctl next"),       { locked = true })
@@ -326,6 +348,8 @@ hl.bind("SUPER + S", hl.dsp.exec_cmd([[grim -g "$(slurp)" - | wl-copy --type ima
 
 -- MrFaws Lockscreen
 hl.unbind("SUPER + L")
+-- Plain lock (lock-dim removed: no more backlight dimming)
+-- Old: hl.bind("SUPER + L", hl.dsp.exec_cmd("hyprlock"))
 hl.bind("SUPER + L", hl.dsp.exec_cmd("hyprlock"))
 
 

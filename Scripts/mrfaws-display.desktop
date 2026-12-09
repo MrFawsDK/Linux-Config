@@ -2,7 +2,7 @@
 Type=Application
 Name=MrFaws Display Manager
 GenericName=Display Settings
-Comment=Dracula-themed monitor and brightness settings for Hyprland
+Comment=Blue-themed monitor and brightness settings for Hyprland
 Exec=/usr/bin/python3 /home/faws/Config/Scripts/display-gui.py
 Icon=video-display
 Terminal=false

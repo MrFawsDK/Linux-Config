@@ -1,9 +1,9 @@
 # =============================================================================
-# theme.py - Dracula colour palette and application CSS
+# theme.py - MrFaws blue colour palette and application CSS
 # =============================================================================
 # libadwaita draws every widget from a set of CSS custom properties
 # (--window-bg-color, --accent-bg-color, ...). Instead of restyling each
-# widget by hand, we override those variables with Dracula colours. This
+# widget by hand, we override those variables with MrFaws blue colours. This
 # keeps all stock widgets (rows, switches, dialogs, toasts) consistent and
 # means new widgets automatically pick up the theme.
 #
@@ -20,28 +20,29 @@ from gi.repository import Adw, Gdk, Gtk
 
 
 # -----------------------------------------------------------------------------
-# Dracula palette
+# MrFaws blue palette
 # -----------------------------------------------------------------------------
-# The official Dracula colours. BACKGROUND/SURFACE/FOREGROUND and the accent
+# The official MrFaws blue colours. BACKGROUND/SURFACE/FOREGROUND and the accent
 # colours were specified for this project; COMMENT, RED, ORANGE and YELLOW
-# are the remaining official Dracula colours, used for borders and states.
-BACKGROUND = "#282a36"
-BACKGROUND_DARK = "#21222c"   # Dracula "darker" variant, used for sidebar/header
-SURFACE = "#44475a"           # Dracula "current line"
-COMMENT = "#6272a4"
-FOREGROUND = "#f8f8f2"
-PURPLE = "#bd93f9"
-CYAN = "#8be9fd"
+# are the remaining official MrFaws blue colours, used for borders and states.
+BACKGROUND = "#0B0D11"
+BACKGROUND_DARK = "#07090C"   # darker variant of background, sidebar/header
+SURFACE = "#151A22"
+COMMENT = "#5F6B7E"
+FOREGROUND = "#F2F5FA"
+PURPLE = "#148AFF"   # accent
+CYAN = "#7CC8FF"
 GREEN = "#50fa7b"
-PINK = "#ff79c6"
+PINK = "#5AAEFF"
 RED = "#ff5555"
 ORANGE = "#ffb86c"
 YELLOW = "#f1fa8c"
+PRIMARY = "#000098"
 
 
 CSS = f"""
 /* ---------------------------------------------------------------------------
-   libadwaita colour variables -> Dracula
+   libadwaita colour variables -> MrFaws blue
    --------------------------------------------------------------------------- */
 :root {{
     --window-bg-color: {BACKGROUND};
@@ -59,7 +60,7 @@ CSS = f"""
     --sidebar-backdrop-color: {BACKGROUND_DARK};
     --secondary-sidebar-bg-color: {BACKGROUND_DARK};
 
-    /* Cards and boxed-list rows use the Dracula surface colour. */
+    /* Cards and boxed-list rows use the MrFaws blue surface colour. */
     --card-bg-color: {SURFACE};
     --card-fg-color: {FOREGROUND};
     --card-shade-color: rgba(0, 0, 0, 0.36);
@@ -151,7 +152,7 @@ scale.volume trough {{
 }}
 scale.volume highlight {{
     border-radius: 999px;
-    background-image: linear-gradient(to right, {PURPLE}, {PINK});
+    background-image: linear-gradient(to right, {PRIMARY}, {PURPLE});
 }}
 scale.volume slider {{
     min-width: 18px;
@@ -259,12 +260,12 @@ row.device-row image.check {{
 
 
 def apply_theme() -> None:
-    """Install the Dracula stylesheet for the whole application.
+    """Install the MrFaws blue stylesheet for the whole application.
 
     Must run after Gtk/Adw have been initialised (i.e. from
     Application.do_startup), because it needs the default display.
     """
-    # Dracula is a dark theme. Force libadwaita's dark variant so any colour
+    # MrFaws blue is a dark theme. Force libadwaita's dark variant so any colour
     # we did not override (e.g. shadows, scrollbars) also stays dark.
     Adw.StyleManager.get_default().set_color_scheme(Adw.ColorScheme.FORCE_DARK)
 

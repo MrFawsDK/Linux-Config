@@ -2,7 +2,7 @@
 Type=Application
 Name=MrFaws Sound Manager
 GenericName=Volume Control
-Comment=Dracula-themed volume control for PipeWire
+Comment=Blue-themed volume control for PipeWire
 Exec=/usr/bin/python3 /home/faws/Config/Scripts/sound-gui.py
 Icon=audio-volume-high
 Terminal=false
