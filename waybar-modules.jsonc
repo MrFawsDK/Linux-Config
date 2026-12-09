@@ -16,7 +16,7 @@
 "battery": {
         "interval": 5,
         "states": { "warning": 30, "critical": 15 },
-        "format": "<span size='120%'>{icon}</span> {capacity}%",
+        "format": "{icon} {capacity}%",
         "format-charging": "<span size='120%' color='#a6e3a1'>{icon}</span> {capacity}%",
         "format-plugged": "<span size='120%' color='#a6e3a1'>󰚥</span> {capacity}%",
         "format-full": "<span size='120%' color='#a6e3a1'>󰚥</span> {capacity}%",
@@ -30,7 +30,7 @@
     
     "clock": {
         //"format": " {:%I:%M %p}", // AM PM format
-        "format": "  {:%H:%M}",// 24H
+        "format": "  {:%H:%M}",// 24H
         "format-alt": "{:%A  |  %H:%M  |  %e %B}",
         "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>"
      },
@@ -62,12 +62,12 @@
 
      "network": {
 	     "format": "{ifname}",
-	     "format-wifi": "{icon} {ifname}",
-	     "format-ethernet": "󱚻 {ifname}",
+	     "format-wifi": "{icon}",
+	     "format-ethernet": "󱚻",
 	     "format-disconnected": "󰌙",
 	     "tooltip-format": "{ipaddr}  {bandwidthUpBits}  {bandwidthDownBits}",
 	     "format-linked": "󰈁 {ifname} (No IP)",
-	     "tooltip-format-wifi": "{essid} {icon} {signalStrength}%",
+	     "tooltip-format-wifi": "{essid}  {signalStrength}%\n{ipaddr}",
 	     "tooltip-format-ethernet": "{ifname} 󱚻",
 	     "tooltip-format-disconnected": "󰌙 Disconnected",
 	     "max-length": 30,
@@ -78,27 +78,28 @@
     },
   
  "hyprland/workspaces": {
-	"format": "{icon}",
-  	"format-icons": {
-		"1": "A",
-		"2": "B",
-		"3": "C",
-		"4": "D",
-		"5": "E",
-		"6": "F",
-		"7": "G",
-		"8": "H",
-		"9": "I",
-		"10": "J",
+	"format": "{id}{windows}",
+	"window-rewrite-default": "\uf2d0",
+	"window-rewrite": {
+		"class<kitty>": "\uf120",
+		"class<firefox>": "\uf269",
+		"class<discord>": "\udb81\ude6f",
+		"class<code>": "\udb82\ude0e",
+		"class<Code>": "\udb82\ude0e",
+		"class<google-chrome>": "\uf268",
+		"class<thunar>": "\uf07b",
+		"class<org.kde.dolphin>": "\uf07b",
+		"class<spotify>": "\uf1bc",
+		"class<steam>": "\uf1b6",
+		"class<blender>": "\udb80\udcc9"
 	},
-  "on-scroll-up": "hyprctl dispatch workspace e+1",
+	"on-scroll-up": "hyprctl dispatch workspace e+1",
 	"on-scroll-down": "hyprctl dispatch workspace e-1",
-       "persistent-workspaces": {
-             "*": 5
-       }
-  },    
-  
-  "tray": {
+	"persistent-workspaces": {
+		"*": 5
+	}
+  },
+"tray": {
     "icon-size": 12,
     "spacing": 6,
     "icons": {
@@ -159,6 +160,6 @@
   "on-click": "hyprctl dispatch exec 'vicinae toggle'",
   "interval": 0,
   "tooltip-format": "Vicinae\n\nSuper + Space"
-  },
+  }
 
 }

@@ -21,6 +21,7 @@ Config/
 ├── kitty-dracula.conf           Kitty Dracula color theme (included by kitty.conf)
 ├── nanorc                       Nano: line numbers, syntax highlighting, soft wrap
 ├── SHORTCUTS.md                 All keyboard/mouse shortcuts (SUPER + ...)
+├── sync.sh                      Copies live configs into this repo, commits and pushes
 ├── starship.toml                Starship: Dracula-palette powerline prompt
 ├── vscode-settings.json         VS Code: Dracula theme and editor preferences
 ├── waybar-config.jsonc          Waybar main config
@@ -74,6 +75,10 @@ Some files were renamed here so the folder is clear. When restoring, copy them b
 Main packages used by these configs: `hyprland`, `hyprlock`, `waybar`, `kitty`, `starship`, `swaync`, `network-manager-applet`, `rofi`, `dolphin`, `grim`, `slurp`, `wl-clipboard`, `brightnessctl`, `playerctl`, `pavucontrol`, `ttf-jetbrains-mono-nerd`.
 
 The Network Manager script additionally needs `networkmanager`, `python-gobject`, `gtk4` and `libadwaita` (1.7+).
+
+## Keeping the repo up to date
+
+Run `./sync.sh` (optionally with a commit message). It copies the live config files into the repo and commits + pushes if anything changed. `gitconfig` is not synced automatically.
 
 ## Restoring
 

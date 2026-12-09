@@ -17,10 +17,14 @@ Programs: terminal = `kitty`, file manager = `dolphin`, menu = `rofi -show run`.
 | SUPER + F | Maximize window | `hl.dsp.window.fullscreen({ mode = "maximized" })` |
 | SUPER + S | Screenshot region to clipboard | `grim -g "$(slurp)" - \| wl-copy --type image/png` |
 | SUPER + L | Lock screen | `hyprlock` |
+| SUPER + SHIFT + L | Suspend | `systemctl suspend` |
+| SUPER + W | Browser | `firefox` |
+| SUPER + TAB | Previous workspace | `hl.dsp.focus({ workspace = "previous" })` |
+| Print | Screenshot whole screen → `~/Pictures/Screenshots` + clipboard | `grim file.png && wl-copy < file.png` |
 | SUPER + ← / → / ↑ / ↓ | Move focus | `hl.dsp.focus({ direction = ... })` |
 | SUPER + 1–0 | Go to workspace 1–10 | `hl.dsp.focus({ workspace = N })` |
 | SUPER + SHIFT + 1–0 | Move window to workspace 1–10 | `hl.dsp.window.move({ workspace = N })` |
-| SUPER + SHIFT + S | Move window to special workspace `magic` | `hl.dsp.window.move({ workspace = "special:magic" })` |
+| SUPER + SHIFT + S | Screenshot region → `~/Pictures/Screenshots` + clipboard | `grim -g "$(slurp)" file.png && wl-copy < file.png` |
 | SUPER + mouse wheel down / up | Next / previous workspace | `focus({ workspace = "e+1" / "e-1" })` |
 | SUPER + left mouse (drag) | Move window | `hl.dsp.window.drag()` |
 | SUPER + right mouse (drag) | Resize window | `hl.dsp.window.resize()` |

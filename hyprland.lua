@@ -350,6 +350,16 @@ hl.bind("SUPER + S", hl.dsp.exec_cmd([[grim -g "$(slurp)" - | wl-copy --type ima
 hl.unbind("SUPER + L")
 -- Plain lock (lock-dim removed: no more backlight dimming)
 -- Old: hl.bind("SUPER + L", hl.dsp.exec_cmd("hyprlock"))
+
+-- Screenshots: SUPER + SHIFT + S = region saved to ~/Pictures/Screenshots (and copied),
+-- Print = whole screen saved + copied
+hl.bind("SUPER + SHIFT + S", hl.dsp.exec_cmd([[mkdir -p ~/Pictures/Screenshots && f=~/Pictures/Screenshots/$(date +%Y%m%d-%H%M%S).png && grim -g "$(slurp)" "$f" && wl-copy --type image/png < "$f"]]))
+hl.bind("Print", hl.dsp.exec_cmd([[mkdir -p ~/Pictures/Screenshots && f=~/Pictures/Screenshots/$(date +%Y%m%d-%H%M%S).png && grim "$f" && wl-copy --type image/png < "$f"]]))
+
+-- Browser, suspend, previous workspace
+hl.bind("SUPER + W", hl.dsp.exec_cmd("firefox"))
+hl.bind("SUPER + SHIFT + L", hl.dsp.exec_cmd("systemctl suspend"))
+hl.bind("SUPER + TAB", hl.dsp.focus({ workspace = "previous" }))
 hl.bind("SUPER + L", hl.dsp.exec_cmd("hyprlock"))
 
 

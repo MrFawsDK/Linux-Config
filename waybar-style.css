@@ -15,7 +15,7 @@ window#waybar {
 
 tooltip {
   background: rgba(4, 4, 4, 0.8);
-  border: 1px solid rgba(100, 114, 125, 0.5);
+  border: 1px solid rgba(20, 138, 255, 0.4);
 }
 tooltip label {
   color: white;
@@ -119,6 +119,72 @@ tooltip label {
     font-weight: 800;
     background: alpha(#121212, 0.4);
     border-radius: 8px;
-    padding: 0 5px;
+    padding: 0 6px;
+    margin: 0 3px;
+    transition: all 200ms ease-in-out;
+}
+
+#battery.charging,
+#battery.plugged,
+#battery.full {
+    background: alpha(#a6e3a1, 0.15);
+}
+
+#battery.warning:not(.charging):not(.plugged) {
+    color: #f9e2af;
+}
+
+#battery.critical:not(.charging):not(.plugged) {
+    color: #f38ba8;
+    animation: battery-blink 1s ease-in-out infinite alternate;
+}
+
+@keyframes battery-blink {
+    to { background: alpha(#f38ba8, 0.25); }
+}
+
+/* ---- Finpudsning ---- */
+#bluetooth {
+    font-weight: 800;
+    background: alpha(#121212, 0.4);
+    border-radius: 8px;
+    padding: 0 6px;
     margin: 0 3px;
 }
+#clock, #pulseaudio, #tray, #mpris, #network, #battery, #bluetooth {
+    border: 1px solid rgba(255, 255, 255, 0.06);
+}
+#clock:hover, #pulseaudio:hover, #mpris:hover, #network:hover,
+#battery:hover, #bluetooth:hover {
+    background: alpha(#ffffff, 0.14);
+}
+#workspaces {
+    background: alpha(#121212, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 8px;
+    padding: 0 2px;
+    margin: 0 2px;
+}
+#workspaces button {
+    background: transparent;
+    color: rgba(255, 255, 255, 0.45);
+    margin: 1px 1px;
+    padding: 0 6px;
+    border-radius: 6px;
+}
+#workspaces button:hover {
+    background: alpha(#ffffff, 0.14);
+    color: white;
+}
+#workspaces button.active {
+    background: alpha(#ffffff, 0.85);
+    color: #121212;
+    min-width: 22px;
+    border: none;
+}
+
+#workspaces button { font-size: 7px; padding: 0 7px; }
+#workspaces button.active { font-size: 7px; min-width: 20px; }
+#workspaces button.urgent { color: #f38ba8; }
+
+#workspaces button, #workspaces button.active { font-size: 10px; padding: 0 7px; min-width: 0; }

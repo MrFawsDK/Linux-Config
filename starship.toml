@@ -167,14 +167,14 @@ min_time_to_notify = 45000
 
 [palettes.dracula]
 
-pink = "#ff79c6"
+pink = "#5AAEFF"
 red = "#ff5555"
 yellow = "#f1fa8c"
 green = "#50fa7b"
-blue = "#644ac9"
-purple = "#bd93f9"
-cyan = "#8be9fd"
-comment = "#6272a4"
-base = "#1e1e2e"
-mantle = "#181825"
-crust = "#11111b"
+blue = "#000098"
+purple = "#148AFF"
+cyan = "#7CC8FF"
+comment = "#5F6B7E"
+base = "#0B0D11"
+mantle = "#151A22"
+crust = "#07090C"
