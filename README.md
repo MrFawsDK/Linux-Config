@@ -2,6 +2,8 @@
 
 My personal Arch Linux + Hyprland configurations.
 
+**Quick links:** [Keyboard shortcuts](SHORTCUTS.md) · [Scripts](Scripts/README.md)
+
 ## Overview
 
 All config files live directly in this folder, named after the application they belong to. There are two subfolders: `Wallpapers/` holds image assets, and `Scripts/` holds my own scripts (see [Scripts/README.md](Scripts/README.md)).
@@ -18,6 +20,7 @@ Config/
 ├── kitty.conf                   Kitty terminal
 ├── kitty-dracula.conf           Kitty Dracula color theme (included by kitty.conf)
 ├── nanorc                       Nano: line numbers, syntax highlighting, soft wrap
+├── SHORTCUTS.md                 All keyboard/mouse shortcuts (SUPER + ...)
 ├── starship.toml                Starship: Dracula-palette powerline prompt
 ├── vscode-settings.json         VS Code: Dracula theme and editor preferences
 ├── waybar-config.jsonc          Waybar main config
