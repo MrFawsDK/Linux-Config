@@ -45,7 +45,8 @@ Programs: terminal = `kitty`, file manager = `dolphin`, menu = `rofi -show run`.
 | `sound` | MrFaws Sound Manager (PipeWire volume) |
 | `screen` | MrFaws Display Manager (monitors + brightness) |
 | `roblox` | Start Roblox (Sober) in the background |
-| `shitdown` | Shut the computer down completely, immediately (`systemctl poweroff`) |
+| `shitdown` | Shut the computer down completely after 5 seconds (Ctrl+C cancels) |
+| `shutdown` | Normal system shutdown (1 minute delay, unchanged) |
 | `ls`, `grep` | Aliases with `--color=auto` |
 
 Kitty and micro have no custom keybindings.

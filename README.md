@@ -34,7 +34,7 @@ Config/
 │   ├── sound-gui.py             MrFaws Sound Manager (GTK4 PipeWire volume control)
 │   ├── display-gui.py           MrFaws Display Manager (monitors + brightness for Hyprland)
 │   ├── roblox                   `roblox` command: starts Roblox (Sober) in the background
-│   ├── shitdown                 `shitdown` command: powers off immediately
+│   ├── shitdown                 `shitdown` command: powers off after 5 seconds
 │   ├── install.sh               Installs the `network` / `sound` / `screen` / `roblox` commands and launchers
 │   ├── mrfaws-*.desktop         App launchers
 │   ├── network_manager/         Network Manager source package

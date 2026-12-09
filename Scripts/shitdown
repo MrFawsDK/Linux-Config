@@ -1,3 +1,5 @@
 #!/bin/sh
-# Shut the computer down completely, immediately (no 1-minute delay)
+# Shut the computer down completely after 5 seconds (Ctrl+C cancels)
+echo "Shutting down in 5 seconds... (Ctrl+C to cancel)"
+sleep 5 || exit 1
 exec systemctl poweroff "$@"
